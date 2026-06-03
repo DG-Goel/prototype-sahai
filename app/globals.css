@@ -1,0 +1,275 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* IntelliLearn Deep Space Theme */
+  --background: #050A18;
+  --foreground: #ffffff;
+  --card: #0D1425;
+  --card-foreground: #ffffff;
+  --popover: #0D1425;
+  --popover-foreground: #ffffff;
+  --primary: #00F5FF;
+  --primary-foreground: #050A18;
+  --secondary: #8B5CF6;
+  --secondary-foreground: #ffffff;
+  --muted: #1A2035;
+  --muted-foreground: #94a3b8;
+  --accent: #8B5CF6;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1E293B;
+  --input: #1A2035;
+  --ring: #00F5FF;
+  
+  /* Custom colors */
+  --cyan: #00F5FF;
+  --violet: #8B5CF6;
+  --sidebar-bg: #080E1E;
+  --navbar-bg: #080E1E;
+  --amber: #F59E0B;
+  --teal: #14B8A6;
+  --success: #22C55E;
+  --warning: #EAB308;
+  --danger: #EF4444;
+  
+  /* Chart colors */
+  --chart-1: #00F5FF;
+  --chart-2: #8B5CF6;
+  --chart-3: #F59E0B;
+  --chart-4: #14B8A6;
+  --chart-5: #EF4444;
+  
+  --radius: 0.75rem;
+  
+  /* Sidebar */
+  --sidebar: #080E1E;
+  --sidebar-foreground: #94a3b8;
+  --sidebar-primary: #00F5FF;
+  --sidebar-primary-foreground: #050A18;
+  --sidebar-accent: #1A2035;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1E293B;
+  --sidebar-ring: #00F5FF;
+}
+
+@theme inline {
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Custom theme colors */
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--cyan), 0 0 10px var(--cyan), 0 0 15px var(--cyan);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan), 0 0 30px var(--cyan);
+  }
+}
+
+@keyframes underline-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scaleX(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gradient-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes score-fill {
+  from {
+    stroke-dashoffset: 283;
+  }
+}
+
+@keyframes waveform {
+  0%, 100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-underline-pulse {
+  animation: underline-pulse 2s ease-in-out infinite;
+}
+
+.animate-gradient-border {
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--cyan));
+  background-size: 200% 200%;
+  animation: gradient-border 3s ease infinite;
+}
+
+.animate-fade-slide-in {
+  animation: fade-slide-in 0.3s ease-out;
+}
+
+.animate-score-fill {
+  animation: score-fill 1s ease-out forwards;
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 10px var(--cyan), 0 0 20px rgba(0, 245, 255, 0.3);
+}
+
+.glow-violet {
+  box-shadow: 0 0 10px var(--violet), 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.glow-red {
+  box-shadow: 0 0 10px var(--danger), 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px var(--cyan), 0 0 20px rgba(0, 245, 255, 0.5);
+}
+
+/* Gradient backgrounds */
+.gradient-hero {
+  background: linear-gradient(135deg, #0D1425 0%, #1A0533 100%);
+}
+
+.gradient-science {
+  background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+}
+
+.gradient-math {
+  background: linear-gradient(135deg, #7C3AED 0%, #8B5CF6 100%);
+}
+
+.gradient-history {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Screen transitions */
+.screen-transition {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Neon border effect */
+.neon-border {
+  position: relative;
+}
+
+.neon-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--cyan));
+  background-size: 200% 200%;
+  animation: gradient-border 3s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
